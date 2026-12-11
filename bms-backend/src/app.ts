@@ -26,4 +26,5 @@ app.get("/", ( , res) => {
   });
 });
 
-export default app;//this allows server.ts to import the app and start the server
+export default app;
+//this allows server.ts to import the app and start the server
