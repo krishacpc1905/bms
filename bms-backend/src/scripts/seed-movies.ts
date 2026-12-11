@@ -3,7 +3,7 @@
 import mongoose from "mongoose";
 import { MovieModel } from "../modules/movie/movie.model";
 import { config } from "../config/config";
-
+//7-151 : movies data in database
 const movies = [
   {
     title: "Maa",
@@ -149,21 +149,22 @@ const movies = [
       "M3GAN returns with upgraded AI and deadlier instincts in this spine-chilling tech horror sequel.",
   },
 ];
-
+// Function to seed the movies into the database
 const seedMovies = async () => {
   try {
+    // Connect to the database
     await mongoose.connect(config.databaseUrl as string);
     console.log("Connected to DB");
-
+  // Clear existing movies and insert new ones mentioned in the movies array above
     await MovieModel.deleteMany();
     await MovieModel.insertMany(movies);
 
     console.log("Movies seeded successfully");
     process.exit(0);
-  } catch (err) {
+  } catch (err) {// Handle any errors that occur during the seeding process
     console.error("Error seeding movies:", err);
     process.exit(1);
   }
 };
 
-seedMovies();
+seedMovies(); // Call the seedMovies function(made above) to execute the seeding process

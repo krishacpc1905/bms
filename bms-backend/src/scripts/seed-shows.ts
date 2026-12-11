@@ -7,7 +7,7 @@ import { ShowModel } from "../modules/show/show.model";
 import { config } from "../config/config";
 import { generateSeatLayout } from "../utils/index"
 
-
+// Function to generate a price map for different seat types
 const generatePriceMap = () =>
   new Map([
     ["PREMIUM", 510],
@@ -33,7 +33,7 @@ const toDateWithTime = (baseDate: Date, timeStr: string) => {
     .second(0)
     .toDate();
 };
-
+// Function to seed shows for selected movies and theaters  
 export const seedShow = async () => {
 
 // NOTE:

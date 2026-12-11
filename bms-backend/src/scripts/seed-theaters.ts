@@ -4,7 +4,7 @@ import { TheaterModel } from "../modules/theater/theater.model";
 import { config } from "../config/config";
 
 dotenv.config();
-
+// Connect to MongoDB and seed theaters
 mongoose
   .connect(config.databaseUrl as string)
   .then(async () => {
@@ -137,7 +137,7 @@ mongoose
         });
       }
     }
-
+// Clear existing theatres and insert new ones
     await TheaterModel.deleteMany({});
     await TheaterModel.insertMany(theatres);
 
