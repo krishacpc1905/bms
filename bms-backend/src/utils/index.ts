@@ -1,8 +1,8 @@
 import { Types } from "mongoose";
-import { IMovie } from "../modules/movie/movie.interface";
-import { IShow } from "../modules/show/show.interface";
-import { IThreater } from "../modules/theater/theater.interface";
-
+import { IMovie } from "../modules/movie/movie.interface";//describe shape of movie object
+import { IShow } from "../modules/show/show.interface";//describe shape of show object
+import { IThreater } from "../modules/theater/theater.interface";//describe shape of theater object
+// define a type for grouped shows, which includes the movie and theater details along with an array of shows
 type GroupedShow = {
   movie: Types.ObjectId | IMovie;
   theater: {
@@ -16,12 +16,12 @@ type GroupedShow = {
     }>;
   };
 };
-
+// Function to validate email format using a regular expression
 export const isValidEmail = (email: string): boolean => {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   return emailRegex.test(email);
 };
-
+//generate a seat layout for a theater with different rows, types, prices, and seat statuses
 export const generateSeatLayout = () => {
   return [
     {

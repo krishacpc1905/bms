@@ -20,7 +20,7 @@ app.use(express.json());
 
 // Global error handler (MUST be after all routes)
 //when soewone requests a route  to backend, it respond s with a json message "Welcome to BookMyScreen API"
-app.get("/", ( , res) => {
+app.get("/", (_req, res) => {
   res.json({
     message: "Welcome to BookMyScreen API",
   });
