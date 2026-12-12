@@ -1,0 +1,238 @@
+.site-header {
+  width: 100%;
+  background: #ffffff;
+  color: #2f2f2f;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 14px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
+}
+
+.site-header__top-inner,
+.site-header__nav-inner {
+  width: min(calc(100% - 40px), 1280px);
+  margin: 0 auto;
+}
+
+.site-header__top-inner {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.site-header__left,
+.site-header__right,
+.site-header__profile,
+.site-header__search {
+  display: flex;
+  align-items: center;
+}
+
+.site-header__left {
+  min-width: 0;
+  flex: 1;
+  gap: 20px;
+}
+
+.site-header__logo {
+  flex: 0 0 auto;
+  display: inline-flex;
+}
+
+.site-header__logo img {
+  display: block;
+  width: 112px;
+  height: auto;
+}
+
+.site-header__search {
+  width: min(100%, 430px);
+  height: 36px;
+  border: 1px solid #d6d6d6;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #777777;
+}
+
+.site-header__search:focus-within {
+  border-color: #f84464;
+  box-shadow: 0 0 0 2px rgb(248 68 100 / 12%);
+}
+
+.site-header__search input {
+  min-width: 0;
+  flex: 1;
+  height: 100%;
+  padding: 0 12px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #333333;
+  font: inherit;
+  font-size: 12px;
+}
+
+.site-header__search input::placeholder {
+  color: #858585;
+}
+
+.site-header__search svg {
+  flex: 0 0 auto;
+  margin-right: 12px;
+  font-size: 13px;
+}
+
+.site-header__right {
+  flex: 0 0 auto;
+  gap: 24px;
+  white-space: nowrap;
+}
+
+.site-header__location {
+  min-width: 48px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.site-header__location-loader {
+  display: block;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.site-header__location span {
+  margin-left: 4px;
+  font-size: 9px;
+}
+
+.site-header__profile {
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.site-header__profile-icon {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #f1f1f1;
+  color: #666666;
+}
+
+.site-header__nav {
+  background: #f0f0f0;
+  border-top: 1px solid #ececec;
+}
+
+.site-header__nav-inner {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.site-header__nav-group {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.site-header__nav a {
+  color: #333333;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.site-header__nav-group--secondary a {
+  color: #555555;
+  font-size: 12px;
+}
+
+.site-header__nav a:hover,
+.site-header__profile:hover {
+  color: #f84464;
+}
+
+.site-header a:focus-visible,
+.site-header button:focus-visible {
+  outline: 2px solid #f84464;
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .site-header__top-inner,
+  .site-header__nav-inner {
+    width: min(calc(100% - 24px), 1280px);
+  }
+
+  .site-header__top-inner {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 0;
+  }
+
+  .site-header__left {
+    flex-basis: 100%;
+  }
+
+  .site-header__search {
+    max-width: none;
+  }
+
+  .site-header__right {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .site-header__nav-inner {
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding: 11px 0;
+    scrollbar-width: none;
+  }
+
+  .site-header__nav-inner::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (max-width: 540px) {
+  .site-header__left {
+    flex-wrap: wrap;
+  }
+
+  .site-header__search {
+    order: 2;
+    width: 100%;
+  }
+
+  .site-header__right {
+    justify-content: space-between;
+  }
+
+  .site-header__profile > span:last-child {
+    display: none;
+  }
+
+  .site-header__nav-group {
+    gap: 16px;
+  }
+}

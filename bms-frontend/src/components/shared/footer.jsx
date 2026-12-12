@@ -8,6 +8,7 @@ import {
   FaYoutube,
 } from "react-icons/fa";
 import footerLogo from "../../assets/main-icon-white.png";
+import "./css/footer.css";
 
 const socialLinks = [
   { label: "Facebook", href: "#", icon: FaFacebookF },
@@ -20,20 +21,20 @@ const socialLinks = [
 
 const Footer = () => {
   return (
-    <footer className="w-full bg-[#292929] px-4 py-6 text-[#8b8b8b]">
-      <div className="mx-auto w-full max-w-screen-xl">
-        <div className="flex items-center justify-center gap-4">
-          <span className="h-px flex-1 bg-[#555555]" aria-hidden="true" />
+    <footer className="site-footer">
+      <div className="site-footer__inner">
+        <div className="site-footer__brand-row">
+          <span className="site-footer__line" aria-hidden="true" />
           <img
             src={footerLogo}
             alt="BookMyScreen"
-            className="h-auto w-28 object-contain sm:w-32"
+            className="site-footer__logo"
           />
-          <span className="h-px flex-1 bg-[#555555]" aria-hidden="true" />
+          <span className="site-footer__line" aria-hidden="true" />
         </div>
 
         <nav
-          className="mt-7 flex flex-wrap items-center gap-3"
+          className="site-footer__socials"
           aria-label="Social media links"
         >
           {socialLinks.map(({ label, href, icon }) => (
@@ -41,14 +42,14 @@ const Footer = () => {
               key={label}
               href={href}
               aria-label={label}
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#445064] text-sm text-[#c5cbd3] transition-colors hover:bg-[#f84464] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f84464]"
+              className="site-footer__social-link"
             >
               {createElement(icon, { "aria-hidden": true })}
             </a>
           ))}
         </nav>
 
-        <div className="mt-5 text-center text-[10px] leading-4 sm:text-[11px]">
+        <div className="site-footer__legal">
           <p>
             Copyright {new Date().getFullYear()} © BookMyScreen Pvt. Ltd. All
             Rights Reserved.

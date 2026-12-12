@@ -1,72 +1,72 @@
-import React from "react";
+
 import { FaSearch, FaUser } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import mainLogo from "../../assets/bookMyScreen.png";
+// Animated indicator displayed while the browser resolves the user's location.
+import pinLoader from "../../assets/pin.gif";
+import { useLocation } from "../../context/LocationContext.jsx";
+import "./css/header.css";
 
 const Header = () => {
+  // LocationProvider supplies the detected city and request status.
+  const { location, loading, error } = useLocation();
+
+  // Show a useful fallback when a city could not be detected.
+  const locationLabel =
+    location ?? (error ? "Select location" : "Location unavailable");
+
   return (
-    <div className="w-full text-sm bg-white">
-
-      {/* Top Nav Bar */}
-      <div className="px-4 md:px-8">
-        <div className="max-w-screen-xl mx-auto flex justify-between items-center py-3">
-
-          {/* Left Part */}
-          <div className="flex items-center space-x-4">
-
-            {/* Logo */}
-            <Link to="/">
-              <img
-                src={mainLogo}
-                alt="logo"
-                className="h-8 object-contain cursor-pointer"
-              />
+    <header className="site-header">
+      <div className="site-header__top">
+        <div className="site-header__top-inner">
+          <div className="site-header__left">
+            <Link className="site-header__logo" to="/" aria-label="BookMyScreen home">
+              <img src={mainLogo} alt="BookMyScreen" />
             </Link>
 
-            {/* Search Bar */}
-            <div className="relative">
+            <div className="site-header__search" role="search">
               <input
-                type="text"
+                type="search"
+                aria-label="Search movies and events"
                 placeholder="Search for Movies, Events, Plays, Sports and Activities"
-                className="border border-gray-300 rounded px-4 pr-8 py-1.5 w-[400px] text-sm outline-none focus:border-red-500"
               />
-
-              <FaSearch className="absolute right-2 top-2.5 text-gray-500" />
+              <FaSearch aria-hidden="true" />
             </div>
           </div>
 
-          {/* Right Part */}
-          <div className="flex items-center space-x-6">
-
-            {/* Location */}
-            <div className="text-sm font-medium cursor-pointer">
-              Kolkata &nbsp; ▼
-            </div>
-
-            {/* User Profile */}
-            <Link
-              to="/profile/1"
-              className="flex items-center space-x-2 cursor-pointer"
+          <div className="site-header__right">
+            {/* Play the pin GIF until location detection has finished. */}
+            <button
+              className="site-header__location"
+              type="button"
+              aria-busy={loading}
             >
-              <div className="bg-gray-100 rounded-full p-2">
-                <FaUser className="text-gray-600" />
-              </div>
+              {loading ? (
+                <img
+                  className="site-header__location-loader"
+                  src={pinLoader}
+                  alt="Fetching location"
+                />
+              ) : (
+                <>
+                  {locationLabel} <span aria-hidden="true">▼</span>
+                </>
+              )}
+            </button>
 
-              <span className="text-sm font-medium">
-                Hi, Krish Prajapati
+            <Link className="site-header__profile" to="/profile/1">
+              <span className="site-header__profile-icon">
+                <FaUser aria-hidden="true" />
               </span>
+              <span>Hi, Krish Prajapati</span>
             </Link>
-
           </div>
         </div>
       </div>
 
-      {/* Bottom Nav Bar */}
-      <div className="bg-[#f0f0f0] px-4 md:px-8">
-        <div className="max-w-screen-xl mx-auto flex justify-between items-center py-2.5">
-
-          {/* Left Navigation */}
-          <div className="flex items-center space-x-5 text-gray-800">
+      <nav className="site-header__nav" aria-label="Main navigation">
+        <div className="site-header__nav-inner">
+          <div className="site-header__nav-group">
             <Link to="/movies">Movies</Link>
             <Link to="/stream">Stream</Link>
             <Link to="/events">Events</Link>
@@ -75,18 +75,15 @@ const Header = () => {
             <Link to="/activities">Activities</Link>
           </div>
 
-          {/* Right Navigation */}
-          <div className="flex items-center space-x-5 text-xs text-gray-700">
+          <div className="site-header__nav-group site-header__nav-group--secondary">
             <Link to="/list-your-show">ListYourShow</Link>
             <Link to="/corporates">Corporates</Link>
             <Link to="/offers">Offers</Link>
             <Link to="/gift-cards">Gift Cards</Link>
           </div>
-
         </div>
-      </div>
-
-    </div>
+      </nav>
+    </header>
   );
 };
 
