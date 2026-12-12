@@ -1,8 +1,8 @@
-# 🎬 BookMyScreen Movie Booking System Tutorial (MERN Stack)
+# 🎬 BookMyScreen Movie Booking System  (MERN Stack)
 
-Welcome to the **BookMyScreen** tutorial series – your ultimate guide to building a **full-stack movie ticket booking system** using **React**, **Node.js**, **MongoDB**, and **Express.js**.
+Welcome to the **BookMyScreen** **full-stack movie ticket booking system** using **React**, **Node.js**, **MongoDB**, and **Express.js**.
 
-This system includes advanced features like **concurrent seat locking**, **real-time UI updates**, and **theatre-wise show grouping** – inspired by platforms like **BookMyShow**.
+This system will includes advanced features like **concurrent seat locking**, **real-time UI updates**, and **theatre-wise show grouping** – inspired by platforms like **BookMyShow**.
 
 > ✅ Perfect for beginners and intermediate developers looking to create a real-world, scalable, and beautifully designed full-stack project.
 
@@ -11,7 +11,7 @@ This system includes advanced features like **concurrent seat locking**, **real-
 
 
 
-## 🚀 Features Covered:
+## 🚀 Features listed to be included:
 
 - 🎭 **Theatre & Show Management**
 - 🎟️ **Movie Listings with Metadata**
