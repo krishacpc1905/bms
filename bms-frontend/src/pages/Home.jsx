@@ -2,7 +2,7 @@ import React from "react";
 import BannerSlide from "../components/shared/BannerSlide";
 import RecommendedMovies from "../components/shared/RecommendedMovies";
 import LiveEvents from "../components/shared/LiveEvents";
-import "./home.css";
+import "./css/home.css";
 
 const Home = () => {
   return (

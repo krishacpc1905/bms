@@ -9,6 +9,8 @@ import {
 } from "react-icons/fa";
 import footerLogo from "../../assets/main-icon-white.png";
 import "./css/footer.css";
+import adds from "../../assets/ads1.png"; 
+
 
 const socialLinks = [
   { label: "Facebook", href: "#", icon: FaFacebookF },
@@ -22,6 +24,11 @@ const socialLinks = [
 const Footer = () => {
   return (
     <footer className="site-footer">
+      {/* Advertisement displayed above the footer content. */}
+      <div className="site-footer__ad-wrapper">
+        <img src={adds} alt="Advertisement" className="site-footer__ad" />
+      </div>
+
       <div className="site-footer__inner">
         <div className="site-footer__brand-row">
           <span className="site-footer__line" aria-hidden="true" />

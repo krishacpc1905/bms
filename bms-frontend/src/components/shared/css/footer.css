@@ -1,9 +1,25 @@
+
 .site-footer {
   width: 100%;
   padding: 24px 16px;
   background: #292929;
   color: #8b8b8b;
   font-family: Inter, Arial, sans-serif;
+}
+
+.site-footer__ad-wrapper {
+  width: min(100%, 500px);
+  aspect-ratio: 12.5 / 1;
+  margin: 0 auto 28px;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.site-footer__ad {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: translateY(-70%);
 }
 
 .site-footer__inner {
@@ -78,6 +94,10 @@
 @media (max-width: 540px) {
   .site-footer {
     padding: 22px 12px;
+  }
+
+  .site-footer__ad-wrapper {
+    margin-bottom: 22px;
   }
 
   .site-footer__logo {

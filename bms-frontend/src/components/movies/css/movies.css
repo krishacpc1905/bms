@@ -1,0 +1,137 @@
+.movie-listing {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #eeeeee;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.movie-listing__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.movie-listing__heading {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.movie-listing__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.browse-movie-card {
+  min-width: 0;
+}
+
+.browse-movie-card__poster-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #eeeeee;
+}
+
+.browse-movie-card__poster {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  transition: transform 200ms ease;
+}
+
+.browse-movie-card:hover .browse-movie-card__poster {
+  transform: scale(1.025);
+}
+
+.browse-movie-card__promoted {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  right: 0;
+  padding: 4px 7px;
+  border-radius: 3px 0 0 3px;
+  background: #f84464;
+  color: #ffffff;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.browse-movie-card__rating {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 8px;
+  background: rgb(0 0 0 / 82%);
+  color: #ffffff;
+  font-size: 9px;
+}
+
+.browse-movie-card__rating-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 650;
+}
+
+.browse-movie-card__rating-value svg {
+  color: #f84464;
+}
+
+.browse-movie-card__title {
+  margin: 10px 0 4px;
+  overflow: hidden;
+  color: #222222;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.browse-movie-card__meta,
+.browse-movie-card__genre {
+  margin: 2px 0 0;
+  color: #777777;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+@media (max-width: 900px) {
+  .movie-listing__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .movie-listing__grid {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .movie-listing {
+    padding: 14px;
+  }
+
+  .movie-listing__header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .movie-listing__grid {
+    grid-template-columns: 1fr;
+  }
+}
