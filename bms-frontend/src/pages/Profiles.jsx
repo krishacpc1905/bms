@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { FaCheck, FaEdit, FaPlus } from "react-icons/fa";
-import { initialProfile } from "../utils/constants";
+import { FaCheck, FaEdit, FaPlus, FaChair } from "react-icons/fa";
+import { initialProfile, ordersData } from "../utils/constants";
 import "./css/profile.css";
 
 const PROFILE_STORAGE_KEY = "bms-profile";
@@ -253,9 +253,52 @@ const Profile = () => {
             </form>
           </>
         ) : (
-          <section className="profile-card profile-page__empty-orders">
-            <h1>Your Orders</h1>
-            <p>Your bookings will appear here once you book a ticket.</p>
+          <section className="profile-page__orders" aria-labelledby="orders-title">
+            <h1 id="orders-title">Your Orders</h1>
+            {ordersData.length ? (
+              ordersData.map((order) => (
+                <article className="profile-order" key={order.id}>
+                  <div className="profile-order__ticket">
+                    <img className="profile-order__poster" src={order.poster} alt={`${order.title} poster`} />
+                    <div className="profile-order__details">
+                      <h2>{order.title}</h2>
+                      <p className="profile-order__format">{order.format}</p>
+                      <p className="profile-order__showtime">
+                        {order.datetime} - {order.cinema}
+                      </p>
+                      <p>Quantity: {order.quantity}</p>
+                      <p className="profile-order__seats">
+                        <FaChair aria-hidden="true" />
+                        <span>{order.seats}</span>
+                      </p>
+                    </div>
+                    <span className="profile-order__ticket-label">M-Ticket</span>
+                    <div className="profile-order__price">
+                      <span>Ticket: ₹{order.ticket.toFixed(2)} + Convenience Fees: ₹{order.fee.toFixed(2)}</span>
+                      <strong>₹{order.total.toFixed(2)}</strong>
+                    </div>
+                  </div>
+                  <dl className="profile-order__meta">
+                    <div>
+                      <dt>Booking Date &amp; Time</dt>
+                      <dd>{order.bookingTime}</dd>
+                    </div>
+                    <div>
+                      <dt>Payment Method</dt>
+                      <dd>{order.paymentMethod}</dd>
+                    </div>
+                    <div>
+                      <dt>Booking ID</dt>
+                      <dd>{order.id}</dd>
+                    </div>
+                  </dl>
+                </article>
+              ))
+            ) : (
+              <div className="profile-card profile-page__empty-orders">
+                <p>Your bookings will appear here once you book a ticket.</p>
+              </div>
+            )}
           </section>
         )}
       </div>

@@ -1,9 +1,8 @@
 import { FaStar } from "react-icons/fa";
 import { Link } from "react-router-dom";
-import { allMovies } from "../../utils/constants";
 import "./css/movies.css";
 
-const Movies = () => {
+const Movies = ({ movies }) => {
   return (
     <section className="movie-listing" aria-labelledby="movie-listing-heading">
       <div className="movie-listing__header">
@@ -12,8 +11,10 @@ const Movies = () => {
         </h2>
       </div>
 
+      {movies.length === 0 && <p role="status">No movies match your filters.</p>}
+
       <div className="movie-listing__grid">
-        {allMovies.map((movie) => (
+        {movies.map((movie) => (
           <article className="browse-movie-card" key={movie.id}>
             <div className="browse-movie-card__poster-wrapper">
               {movie.promoted && (

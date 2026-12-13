@@ -166,6 +166,11 @@
   font-size: 12px;
 }
 
+.site-header__nav a[aria-current="page"] {
+  color: #b72446;
+  font-weight: 600;
+}
+
 .site-header__nav a:hover,
 .site-header__profile:hover {
   color: #f84464;

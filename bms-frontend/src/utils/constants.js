@@ -131,6 +131,7 @@ export const movies = [
   //   }
 ];
 
+// Movie formats are sample data for the browse filters.
 export const allMovies = [
   {
     id: 1,
@@ -141,6 +142,7 @@ export const allMovies = [
     img: m1,
     promoted: true,
     languages: "Hindi",
+    formats: ["2D"],
     age: "UA16+",
   },
   {
@@ -152,6 +154,7 @@ export const allMovies = [
     img: m2,
     promoted: true,
     languages: "Telugu, Hindi, Tamil, Malayalam",
+    formats: ["2D"],
     age: "UA13+",
   },
   {
@@ -162,6 +165,7 @@ export const allMovies = [
     votes: "84.1K",
     img: m3,
     languages: "English, Hindi, Telugu, Tamil",
+    formats: ["2D", "4DX", "IMAX 2D"],
     age: "UA13+",
   },
   {
@@ -172,6 +176,7 @@ export const allMovies = [
     votes: "6.8K",
     img: m4,
     languages: "English, Hindi, Tamil, Telugu",
+    formats: ["2D", "4DX", "IMAX 2D"],
     age: "UA16+",
   },
   {
@@ -182,6 +187,7 @@ export const allMovies = [
     votes: "15.2K",
     img: m5,
     languages: "English",
+    formats: ["2D", "4DX"],
     age: "A",
   },
   {
@@ -192,6 +198,7 @@ export const allMovies = [
     votes: "117",
     img: m6,
     languages: "English, Hindi",
+    formats: ["2D"],
     age: "UA16+",
   },
   {
@@ -202,6 +209,7 @@ export const allMovies = [
     votes: "56.3K",
     img: m7,
     languages: "Hindi",
+    formats: ["2D"],
     age: "U",
   },
   {
@@ -212,6 +220,7 @@ export const allMovies = [
     votes: "39.6K",
     img: m8,
     languages: "Hindi",
+    formats: ["2D"],
     age: "U",
   },
   {
@@ -222,6 +231,7 @@ export const allMovies = [
     votes: "51",
     img: m9,
     languages: "Japanese, Hindi",
+    formats: ["2D"],
     age: "UA",
   },
   {
@@ -232,6 +242,7 @@ export const allMovies = [
     votes: "3.7K",
     img: m10,
     languages: "English",
+    formats: ["2D"],
     age: "A",
   },
 ];

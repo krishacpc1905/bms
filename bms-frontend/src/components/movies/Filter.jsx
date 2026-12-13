@@ -1,35 +1,25 @@
-import { useState } from "react";
 import { languages } from "../../utils/constants";
 import "./css/filter.css";
 
 const filterSections = [
   {
+    id: "languages",
     name: "Languages",
     options: languages,
   },
   {
+    id: "genres",
     name: "Genres",
     options: ["Action", "Comedy", "Drama", "Fantasy", "Horror", "Thriller"],
   },
   {
+    id: "formats",
     name: "Format",
     options: ["2D", "3D", "4DX", "IMAX 2D"],
   },
 ];
 
-const Filter = () => {
-  const [selectedFilters, setSelectedFilters] = useState([]);
-
-  const toggleFilter = (section, option) => {
-    const filterKey = `${section}:${option}`;
-
-    setSelectedFilters((currentFilters) =>
-      currentFilters.includes(filterKey)
-        ? currentFilters.filter((item) => item !== filterKey)
-        : [...currentFilters, filterKey],
-    );
-  };
-
+const Filter = ({ selectedFilters, onToggle, onClear, hasFilters }) => {
   return (
     <div className="filter-panel">
       <div className="filter-panel__header">
@@ -37,20 +27,19 @@ const Filter = () => {
         <button
           className="filter-panel__clear"
           type="button"
-          onClick={() => setSelectedFilters([])}
-          disabled={selectedFilters.length === 0}
+          onClick={onClear}
+          disabled={!hasFilters}
         >
           Clear
         </button>
       </div>
 
       {filterSections.map((section) => (
-        <section className="filter-panel__section" key={section.name}>
+        <section className="filter-panel__section" key={section.id}>
           <h3 className="filter-panel__section-title">{section.name}</h3>
           <div className="filter-panel__options">
             {section.options.map((option) => {
-              const filterKey = `${section.name}:${option}`;
-              const isActive = selectedFilters.includes(filterKey);
+              const isActive = selectedFilters[section.id].includes(option);
 
               return (
                 <button
@@ -59,7 +48,7 @@ const Filter = () => {
                   }`}
                   type="button"
                   aria-pressed={isActive}
-                  onClick={() => toggleFilter(section.name, option)}
+                  onClick={() => onToggle(section.id, option)}
                   key={option}
                 >
                   {option}

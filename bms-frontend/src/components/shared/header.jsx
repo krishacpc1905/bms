@@ -1,6 +1,6 @@
 
 import { FaSearch, FaUser } from "react-icons/fa";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import mainLogo from "../../assets/bookMyScreen.png";
 // Animated indicator displayed while the browser resolves the user's location.
 import pinLoader from "../../assets/pin.gif";
@@ -67,12 +67,12 @@ const Header = () => {
       <nav className="site-header__nav" aria-label="Main navigation">
         <div className="site-header__nav-inner">
           <div className="site-header__nav-group">
-            <Link to="/movies">Movies</Link>
-            <Link to="/stream">Stream</Link>
-            <Link to="/events">Events</Link>
-            <Link to="/plays">Plays</Link>
-            <Link to="/sports">Sports</Link>
-            <Link to="/activities">Activities</Link>
+            <NavLink to="/movies">Movies</NavLink>
+            <NavLink to="/stream">Stream</NavLink>
+            <NavLink to="/events">Events</NavLink>
+            <NavLink to="/plays">Plays</NavLink>
+            <NavLink to="/sports">Sports</NavLink>
+            <NavLink to="/activities">Activities</NavLink>
           </div>
 
           <div className="site-header__nav-group site-header__nav-group--secondary">
