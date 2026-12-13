@@ -1,4 +1,5 @@
 import { FaStar } from "react-icons/fa";
+import { Link } from "react-router-dom";
 import { allMovies } from "../../utils/constants";
 import "./css/movies.css";
 
@@ -19,12 +20,14 @@ const Movies = () => {
                 <span className="browse-movie-card__promoted">PROMOTED</span>
               )}
 
-              <img
-                className="browse-movie-card__poster"
-                src={movie.img}
-                alt={`${movie.title} poster`}
-                loading="lazy"
-              />
+              <Link to={`/movies/${movie.id}`} aria-label={`View ${movie.title} details`}>
+                <img
+                  className="browse-movie-card__poster"
+                  src={movie.img}
+                  alt={`${movie.title} poster`}
+                  loading="lazy"
+                />
+              </Link>
 
               <div className="browse-movie-card__rating">
                 <span className="browse-movie-card__rating-value">

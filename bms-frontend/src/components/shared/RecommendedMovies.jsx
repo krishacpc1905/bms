@@ -44,7 +44,7 @@ const RecommendedMovies = () => {
         {allMovies.map((movie) => (
           <div className="recommended-movies__slide" key={movie.id}>
             <article className="movie-card">
-              <Link className="movie-card__link" to="/movies">
+              <Link className="movie-card__link" to={`/movies/${movie.id}`}>
                 <div className="movie-card__poster-wrapper">
                  
 

@@ -256,7 +256,7 @@ export const events = [
 
 export const theatres = [
   {
-    name: "INOX Quest Mall, Ballygunge, Kolkata",
+    name: "INOX PVR Adajan, Surat",
     distance: "2.0 km",
     cancellation: "Allows cancellation",
     img: inox,
@@ -270,7 +270,7 @@ export const theatres = [
     ],
   },
   {
-    name: "INOX Forum Mall, Elgin Road, Kolkata",
+    name: "INOX PVR Adajan, Surat",
     distance: "3.3 km",
     cancellation: "Allows cancellation",
     img: inox,
@@ -280,7 +280,7 @@ export const theatres = [
     ],
   },
   {
-    name: "PVR Manisquare, Manisqare Mall, Kolkata",
+    name: "PVR Adajan, Surat",
     distance: "1.5 km",
     cancellation: "Non-cancellable",
     img: pvr,
@@ -292,7 +292,7 @@ export const theatres = [
     ],
   },
   {
-    name: "INOX South City Mall, South City Mall, Kolkata",
+    name: "INOX South City Mall,  Adajan, Surat",
     distance: "3.5 km",
     cancellation: "Allows cancellation",
     img: inox,
@@ -304,7 +304,7 @@ export const theatres = [
     ],
   },
   {
-    name: "Cinepolis Acropolis Mall, Rajdanga Road, Kolkata",
+    name: "Cinepolis Acropolis Mall, Rander,Surat",
     distance: "1.8 km",
     cancellation: "Non-cancellable",
     img: cinepolis, // Make sure you have: `import cinepolis from "../assets/cinepolis.png"`
