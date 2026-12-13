@@ -23,6 +23,16 @@ import inox from "../assets/inox.avif";
 import pvr from "../assets/pvr.avif";
 import cinepolis from "../assets/cinepolis.avif";
 
+export const initialProfile = {
+  firstName: "Krish",
+  lastName: "Prajapati",
+  birthday: "",
+  identity: "",
+  married: "",
+  email: "",
+  mobile: "",
+};
+
 export const languages = [
   "Hindi",
   "English",

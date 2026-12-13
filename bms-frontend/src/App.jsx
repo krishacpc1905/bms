@@ -2,9 +2,9 @@ import { Route, Routes } from "react-router-dom"
 import Headers from "./components/shared/header"
 import Footer from "./components/shared/footer"
 import Home from "./pages/Home"
-import About from "./pages/About"
 import Movies from "./pages/Movies"
 import MovieDetails from "./pages/MovieDetails"
+import Profile from "./pages/Profiles"
 function App() {
 
   return (
@@ -14,9 +14,10 @@ function App() {
       <Headers /> 
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/profile/:id" element={<About />} />
+        <Route path="/profile/:id" element={<Profile />} />
         <Route path="/movies" element={<Movies />} />
         <Route path="/movies/:id" element={<MovieDetails />} />
+        <Route path="/profile" element={<Profile />} />
         {/* Add more routes here. */}
       </Routes>
       <Footer />
