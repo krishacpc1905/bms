@@ -1,8 +1,11 @@
 import app from "./app";
+import { config } from "./config/config";
+import  connectDB  from "./config/db";
 // Start the server and listen on port 9000
 const startServer = async () => {
-  const port = 9000;
-
+  const port = config.port;
+  await connectDB();
+//first connect to the database and then start the server
   app.listen(port, () => {
     console.log(`Listening on port: ${port}`);
   });
