@@ -19,10 +19,11 @@ app.use(express.json());
 
 
 //routes
-import routes from "./routes/index";
+import routes from "./routes";
 app.use("/api/v1", routes);
 
-
+import { globalErrorHandler } from "./middlewares/error.middleware";
+app.use(globalErrorHandler); 
 // Global error handler (MUST be after all routes)
 //when soewone requests a route  to backend, it respond s with a json message "Welcome to BookMyScreen API"
 app.get("/", (_req, res) => {
