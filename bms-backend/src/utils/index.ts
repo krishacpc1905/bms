@@ -1,12 +1,12 @@
 import { Types } from "mongoose";
 import { IMovie } from "../modules/movie/movie.interface";//describe shape of movie object
 import { IShow } from "../modules/show/show.interface";//describe shape of show object
-import { IThreater } from "../modules/theater/theater.interface";//describe shape of theater object
+import type { Itheatre } from "../modules/theatre/theatre.interface";
 // define a type for grouped shows, which includes the movie and theater details along with an array of shows
 type GroupedShow = {
   movie: Types.ObjectId | IMovie;
   theater: {
-    theaterDetails: Types.ObjectId | IThreater;
+    theaterDetails: string | Itheatre;
     shows: Array<{
       _id: string;
       date: string;
@@ -73,12 +73,12 @@ export const generateSeatLayout = () => {
 };
 
 // Grouping function
-export const groupShowsByTheatreAndMovie = (shows: IShow[]): GroupedShow[] => {
+export const groupShowsByTheatreAndMovie = (shows: Array<Omit<IShow, "theater"> & { theater: string | Itheatre }>): GroupedShow[] => {
   const grouped: Record<string, GroupedShow> = {};
 
   shows.forEach((show) => {
     const movieId = show.movie._id;
-    const theatreId = show.theater._id;
+    const theatreId = typeof show.theater === "string" ? show.theater : show.theater._id;
     const key = `${movieId}_${theatreId}`;
 
     if (!grouped[key]) {
