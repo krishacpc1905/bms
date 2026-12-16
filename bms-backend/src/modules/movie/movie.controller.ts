@@ -38,7 +38,7 @@ const getTopRecommendedMovies = async (req: Request, res: Response ,next: NextFu
     try {
         const movies= await movieService.getTopRecommendedMovies();
         res.status(200).json({
-            movies
+            movies 
         });
         }catch (error) {
             next(error);

@@ -1,6 +1,6 @@
-import {AnyZodObject, Schema} from "zod";
+import { ZodTypeAny } from "zod";
 import { Request, Response, NextFunction } from "express";
-const validate =(schema: AnyZodObject) =>(req: Request,res :Response,next: NextFunction)=>{
+const validate =(schema: ZodTypeAny) =>(req: Request,res :Response,next: NextFunction)=>{
     try{
     req.body=schema.parse(req.body);
     next();
